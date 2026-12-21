@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check for a tested update
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           repo=treebeauty/TreeBeauty
@@ -47,7 +49,14 @@ jobs:
           fi
 
           url="https://api.github.com/repos/$repo/actions/workflows/ci.yml/runs?branch=main&head_sha=$sha&per_page=20"
-          curl -fsSL --retry 2 "$url" > "$RUNNER_TEMP/runs.json"
+          # Hosted runners can exhaust the shared anonymous API quota.
+          # The job token is temporary and read-only. Never pass it to the build.
+          http=$(curl -sS --retry 2 -w '%{http_code}' -o "$RUNNER_TEMP/runs.json" \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$url")
+          if [[ "$http" != 200 ]]; then
+            echo "Authenticated public CI lookup returned HTTP $http. Retrying anonymously."
+            curl -fsS --retry 2 "$url" > "$RUNNER_TEMP/runs.json"
+          fi
           if ! jq -e --arg sha "$sha" --arg repo "$repo" '
             [.workflow_runs[] | select(
               .head_sha == $sha and .head_branch == "main" and .head_repository.full_name == $repo
