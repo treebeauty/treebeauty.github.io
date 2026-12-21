@@ -1,11 +1,11 @@
 # TreeBeauty: an interactive web tool for phylogenetic tree annotation and comparative genomics visualization
 
-[Open TreeBeauty](https://treebeauty.github.io/) · [Examples](https://treebeauty.github.io/#Salamanders) · [Help](https://treebeauty.github.io/?/help) · [Source code and issues](https://github.com/treebeauty/TreeBeauty)
+**[Open TreeBeauty at treebeauty.github.io](https://treebeauty.github.io/)** · [Try an example](https://treebeauty.github.io/#GeneFamilies) · [User guide](https://treebeauty.github.io/?/help)
 
-This repository serves the web app. Use the [source repository](https://github.com/treebeauty/TreeBeauty) to build the editor or contribute changes.
+TreeBeauty helps you explore comparative genomics results on a phylogenetic tree. Drop in a tree and your analysis files, edit the figure in your browser, and export a PDF, SVG or PNG. You can start without an account. Your trees and tables stay on your device.
 
-## Cite TreeBeauty
+[![TreeBeauty homepage with six editable examples of annotated phylogenetic trees](https://raw.githubusercontent.com/treebeauty/TreeBeauty/main/docs/homepage.png)](https://treebeauty.github.io/)
 
-> [Kong, X.](https://orcid.org/0000-0003-3132-4019) (2026). *TreeBeauty: an interactive web tool for phylogenetic tree annotation and comparative genomics visualization* (Version 11.32) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25485991
+[Source code](https://github.com/treebeauty/TreeBeauty) · [Report an issue](https://github.com/treebeauty/TreeBeauty/issues) · [Example sources](https://treebeauty.github.io/?/help#sources)
 
-[Copy citation](https://treebeauty.github.io/?/help#cite) · [BibTeX](https://treebeauty.github.io/TreeBeauty.bib) · [RIS](https://treebeauty.github.io/TreeBeauty.ris) · [CITATION.cff](CITATION.cff) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25485990)
+TreeBeauty 11.32 · [DOI 10.5281/zenodo.25485991](https://doi.org/10.5281/zenodo.25485991) · [Apache License 2.0](LICENSE)
