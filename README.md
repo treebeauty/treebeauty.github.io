@@ -6,4 +6,4 @@ TreeBeauty brings phylogenetic trees and comparative genomics results together i
 
 Open a published example or import your own tree and data. Edit the layout, colors and annotations, then export a PDF, SVG or PNG. Your trees and tables stay in your browser. No account is required.
 
-[![TreeBeauty homepage with six editable examples of annotated phylogenetic trees](https://raw.githubusercontent.com/treebeauty/TreeBeauty/main/docs/homepage.png)](https://treebeauty.github.io/)
+[![TreeBeauty homepage with an annotated insect phylogeny and links to editable examples](https://raw.githubusercontent.com/treebeauty/TreeBeauty/main/docs/homepage.png)](https://treebeauty.github.io/)
