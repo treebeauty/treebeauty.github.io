@@ -1,0 +1,122 @@
+# Install as .github/workflows/sync.yml in treebeauty/treebeauty.github.io.
+name: Sync TreeBeauty
+
+"on":
+  push:
+    branches: [main]
+  schedule:
+    - cron: '13,33,53 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'treebeauty/treebeauty.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - name: Check for a tested update
+        id: check
+        shell: bash
+        run: |
+          repo=treebeauty/TreeBeauty
+          sha=$(git ls-remote --exit-code "https://github.com/$repo.git" refs/heads/main | cut -f1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "source_sha=$sha" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            code=$(curl -sSL --retry 2 -o "$RUNNER_TEMP/live.json" -w '%{http_code}' \
+              "https://treebeauty.github.io/deployment.json?check=$GITHUB_RUN_ID")
+            if [[ "$code" == 200 ]] && jq -e --arg src "$sha" --arg site "$GITHUB_SHA" \
+              '.source == $src and .website == $site' "$RUNNER_TEMP/live.json" >/dev/null; then
+              echo "The website already serves $sha."
+              exit 0
+            fi
+            if [[ "$code" != 200 && "$code" != 404 ]]; then
+              echo "::error::Could not read the deployed revision (HTTP $code)."
+              exit 1
+            fi
+          fi
+
+          url="https://api.github.com/repos/$repo/actions/workflows/ci.yml/runs?branch=main&head_sha=$sha&per_page=20"
+          curl -fsSL --retry 2 "$url" > "$RUNNER_TEMP/runs.json"
+          if ! jq -e --arg sha "$sha" --arg repo "$repo" '
+            [.workflow_runs[] | select(
+              .head_sha == $sha and .head_branch == "main" and .head_repository.full_name == $repo
+              and (.event == "push" or .event == "workflow_dispatch")
+            )] | max_by(.run_number) | .conclusion == "success"
+          ' "$RUNNER_TEMP/runs.json" >/dev/null; then
+            echo "::notice::Waiting for successful source CI at $sha. The current website stays live."
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+            exit 0
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+          echo "Preparing https://github.com/$repo/commit/$sha" >> "$GITHUB_STEP_SUMMARY"
+      - name: Read site verification files
+        if: steps.check.outputs.publish == 'true'
+        uses: actions/checkout@v6
+        with:
+          path: config
+          persist-credentials: false
+          sparse-checkout: |
+            /google*.html
+          sparse-checkout-cone-mode: false
+      - name: Read the exact tested source commit
+        if: steps.check.outputs.publish == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: treebeauty/TreeBeauty
+          ref: ${{ steps.check.outputs.source_sha }}
+          path: source
+          persist-credentials: false
+      - if: steps.check.outputs.publish == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Rebuild and test the Pages artifact
+        if: steps.check.outputs.publish == 'true'
+        working-directory: source
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ steps.check.outputs.source_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 -B src/build.py
+          python3 -B src/build_site.py --out _site
+          shopt -s nullglob
+          for verifier in ../config/google*.html; do
+            [[ -f "$verifier" && ! -L "$verifier" ]] || exit 1
+            cp "$verifier" _site/
+          done
+          jq -n --arg src "$SOURCE_SHA" --arg site "$GITHUB_SHA" \
+            '{source: $src, website: $site}' > _site/deployment.json
+          python3 -B tests/site33.py _site
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"
+      - if: steps.check.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: source/_site
+
+  publish:
+    needs: stage
+    if: needs.stage.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the tested site
+        id: deployment
+        uses: actions/deploy-pages@v5
