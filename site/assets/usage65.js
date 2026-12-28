@@ -62,8 +62,8 @@
     } else {
       url.searchParams.set('p', event === 'export' ? 'export-' + format : event)
       url.searchParams.set('e', '1')
-      // Count distinct editor visits, but keep import and export action totals.
-      if (event !== 'active-editor') url.searchParams.set('ns', 'true')
+      // Only action totals should bypass GoatCounter's per-path session deduplication.
+      if (event === 'import' || event === 'export') url.searchParams.set('ns', 'true')
     }
     fetch(url.href, {
       method:'GET', mode:'cors', credentials:'omit', referrerPolicy:'no-referrer',
@@ -85,8 +85,11 @@
         localStorage.setItem(totals, JSON.stringify(data))
         if (dialog?.open) refresh()
       }
-      if (hosted) share(event, format)
-      else if (endpoint) {
+      if (hosted) {
+        // The dashboard sums distinct paths. Share one common event across all five pages.
+        if (event === 'page') share('site-visitor')
+        share(event, format)
+      } else if (endpoint) {
         fetch(endpoint, {
           method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
           redirect: 'error', cache: 'no-store', headers: {'Content-Type': 'application/json'},
