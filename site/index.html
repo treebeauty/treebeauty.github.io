@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://treebeauty.lumispring.org/assets/examples/Beetles.webp">
   <meta property="og:image:alt" content="Circular phylogeny with insect genome annotations">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TreeBeauty", "url": "https://treebeauty.lumispring.org/", "description": "Visualize phylogenetic trees, gene family changes, traits and divergence times. Edit real examples and export figures for free in your browser.", "image": "https://treebeauty.lumispring.org/assets/examples/Beetles.webp", "inLanguage": "en", "applicationCategory": "ScientificApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "softwareVersion": "1.0", "isAccessibleForFree": true, "license": "https://treebeauty.lumispring.org/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Xianghui Kong", "url": "https://orcid.org/0000-0003-3132-4019"}, "downloadUrl": "https://treebeauty.lumispring.org/download/TreeBeauty.html", "relatedLink": ["https://treebeauty.lumispring.org/cite/", "https://doi.org/10.5281/zenodo.25485991"]}</script><script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TreeBeauty", "url": "https://treebeauty.lumispring.org/", "description": "Visualize phylogenetic trees, gene family changes, traits and divergence times. Edit real examples and export figures for free in your browser.", "image": "https://treebeauty.lumispring.org/assets/examples/Beetles.webp", "inLanguage": "en", "applicationCategory": "ScientificApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "softwareVersion": "1.0.3", "isAccessibleForFree": true, "license": "https://treebeauty.lumispring.org/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Xianghui Kong", "url": "https://orcid.org/0000-0003-3132-4019"}, "downloadUrl": "https://treebeauty.lumispring.org/download/TreeBeauty.html", "relatedLink": ["https://treebeauty.lumispring.org/cite/", "https://doi.org/10.5281/zenodo.25485991"]}</script><script>
   (() => {
     const {hash, search} = location
     if (/^\?\/help(?:$|[?&])/.test(search))
@@ -28,6 +28,7 @@
   </script>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/case.css">
+  <link rel="preload" as="image" type="image/webp" href="/assets/examples/Beetles.webp" fetchpriority="high">
   <script defer src="/assets/theme59.js"></script>
   <script defer src="/assets/home.js"></script>
   <script defer src="/assets/case.js"></script>
@@ -85,15 +86,15 @@
       </div>
       <div class="grid">
         <a class="sample" href="/editor/#Dated">
-          <img loading="lazy" src="/assets/examples/Dated.webp" alt="Dated sea urchin phylogeny with horizontal interval bars">
+          <img loading="lazy" fetchpriority="low" decoding="async" src="/assets/examples/Dated.webp" alt="Dated sea urchin phylogeny with horizontal interval bars">
           <div><h3>Divergence times</h3><p>Inspect 95% age intervals on a sea urchin tree.</p></div>
         </a>
         <a class="sample" href="/editor/#FamilyMatrix">
-          <img loading="lazy" src="/assets/examples/FamilyMatrix.webp" alt="Heatmap aligned with the tips of an insect tree">
+          <img loading="lazy" fetchpriority="low" decoding="async" src="/assets/examples/FamilyMatrix.webp" alt="Heatmap aligned with the tips of an insect tree">
           <div><h3>Gene family heatmap</h3><p>Compare copy gains across 10 gene families.</p></div>
         </a>
         <a class="sample" href="/editor/#Salamanders">
-          <img loading="lazy" src="/assets/examples/Salamanders.webp" alt="Salamander tree annotated with ecological and life history traits">
+          <img loading="lazy" fetchpriority="low" decoding="async" src="/assets/examples/Salamanders.webp" alt="Salamander tree annotated with ecological and life history traits">
           <div><h3>Trait annotations</h3><p>Map salamander habitat, breeding and body size.</p></div>
         </a>
       </div>
@@ -510,7 +511,7 @@
   </main>
   <footer>
     <div class="wrap foot-row">
-      <div><b>TreeBeauty</b> <span>V1.0</span></div>
+      <div><b>TreeBeauty</b> <span>V1.0.3</span></div>
       <a href="https://doi.org/10.5281/zenodo.25485991">Archive · v11.32 DOI 10.5281/zenodo.25485991</a>
       <a href="/LICENSE">Apache-2.0</a>
       <a href="/help/#privacy">Privacy</a>
