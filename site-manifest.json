@@ -1,5 +1,5 @@
 {
-  "source": "9fb120414da0fe0df374f5625b38da5d7112a8d6",
+  "source": "a788dd44f1ddae99da366dd5c699b0b70a7232fe",
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "CITATION.cff": "519a1429a516b643c832aff61c9d54b4c6c19f420d01695883dd89a8dcc110af",
@@ -10,6 +10,11 @@
     "assets/case.js": "cfceaab2d8b232fb47d6306f8fc3e9bfde3bead458064068664983dbea4f9b1f",
     "assets/examples/ApafDomains.webp": "8fbde5e781fa02ab523c4cd7e6c390b296f552e9ac7294a46343347f74368462",
     "assets/examples/Beetles.webp": "89e78e8e8ea2828352a0d0e3581af9a623fce9ff09ec4d16d3e84c5bf5d5337d",
+    "assets/examples/BigAmphibians.json": "559b4bb3e6c2f9f173a07c20b371b2d65020373810219e058e43b3b30904f9d0",
+    "assets/examples/BigBirds.json": "144d10c81e8840e71f633523115b0c3ec1d6e697b8887dfe4177825bcfebf077",
+    "assets/examples/BigFerns.json": "1617185fede25334a6611cc6176e109d8a4564dc90d131bb827a72ce4ea95e67",
+    "assets/examples/BigFishes.json": "1c28b1ed480a7b91263e6a108d7954ef51f24a8904e62fefb9a5e78decda732b",
+    "assets/examples/BigSquamates.json": "639de3c0f259c091828f79b78a6978bcbdf50bef2acf95923182ac1c2e253956",
     "assets/examples/Corals.webp": "3e98c8d1c30cf1a1221fdd5bd1dc7d34c2017af22e914d1b858859e1b0b38d6f",
     "assets/examples/Dated.webp": "fd019d2af46819647aefb014c66089785817c81d8886b479ab860c02920bb4f6",
     "assets/examples/FamilyMatrix.webp": "5cccda1339a6d61f3c97b3b41151959e20b0d3f37ed3ea3daeeb77d43c9e29c3",
@@ -38,7 +43,7 @@
     "assets/watercolors-f6d20643a3450a39.json": "f6d20643a3450a39641e41ae79e5f0abbb1118948a9c3e25bcd17704a6d27a0c",
     "cite/index.html": "69ac7f431caa58f6dbd465e8661546862941d09fd469043a6568da49e62f6b23",
     "download/TreeBeauty.html": "8b536b746aa810c18d6c1b4ac615d92f8b8eb83e0d67e305b7b909595cdae884",
-    "editor/index.html": "ffdcfb7b1e9988c9d2bc0e4a0c422ca4b7f87c777f0e120cf1b4d671c6316606",
+    "editor/index.html": "8ea4849de7901bee1af37708c120b84faf07b8e0c4da8eb137371fa6d11487b1",
     "examples/index.html": "14fded155a219faadb993dd4de5355d8413b4b938c04735fd676a8294c340b5a",
     "help/index.html": "530fd79f1c98c6019dc38c0f53b1e4711f2aadf78ea3e654f8ac27aaa9cb2e3f",
     "index.html": "4231400726edbd17b3b3cedcb51d98e557c75f982cc8f83f97bad2efeae5315a",
