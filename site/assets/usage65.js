@@ -13,6 +13,7 @@
   const totals = 'treebeauty.usage65.counts'
   const keepTotals = 'treebeauty.usage65.keep'
   const formats = ['pdf', 'svg', 'eps', 'png']
+  let activeEditor = false
   let dialog, enabled, clear, message, notice, keep, stopped = false
   function privacySignal() {
     return navigator.globalPrivacyControl === true ||
@@ -59,9 +60,10 @@
     if (event === 'page') {
       url.searchParams.set('p', route)
     } else {
-      url.searchParams.set('p', event === 'import' ? 'import' : 'export-' + format)
+      url.searchParams.set('p', event === 'export' ? 'export-' + format : event)
       url.searchParams.set('e', '1')
-      url.searchParams.set('ns', 'true')
+      // Count distinct editor visits, but keep import and export action totals.
+      if (event !== 'active-editor') url.searchParams.set('ns', 'true')
     }
     fetch(url.href, {
       method:'GET', mode:'cors', credentials:'omit', referrerPolicy:'no-referrer',
@@ -71,6 +73,12 @@
   function record(event, format) {
     try {
       if (!counting() || (hosted && !notice)) return
+      if (hosted && route === '/editor/' && !activeEditor &&
+          ['edit', 'import', 'export'].includes(event)) {
+        share('active-editor')
+        activeEditor = true
+      }
+      if (event === 'edit') return
       if (remember()) {
         const data = counts(), key = format || event
         if (data[key] < Number.MAX_SAFE_INTEGER) data[key]++
@@ -88,6 +96,7 @@
     } catch { /* Storage and network failures must not interrupt an edit or export. */ }
   }
   window.tbUsage65 = (event, format) => {
+    if (event === 'edit' && format === undefined && hosted && !activeEditor) record('edit')
     if (event === 'import' && format === undefined) record('import')
     if (event === 'export' && typeof format === 'string' && formats.includes(format.toLowerCase())) {
       record('export', format.toLowerCase())
@@ -150,7 +159,7 @@
         ? 'Count usage and share events with this site'
         : 'Count usage in this browser'
       dialog.querySelector('#usagePolicy65').textContent = hosted
-        ? 'On by default on treebeauty.lumispring.org. GoatCounter receives the page category, imports and export formats. It processes your IP address and browser information to estimate visits. No tree, file name or project content is sent. Turning it off stops future events on this browser. Clearing local counts leaves shared totals unchanged.'
+        ? 'On by default on treebeauty.lumispring.org. GoatCounter estimates visits using your IP address and browser information. We count page visits, imports and export formats. Your first import, edit or figure download request also counts as editor use. No tree, file name or project content is sent. Turning this off stops future events in this browser. Clearing local counts leaves shared totals unchanged.'
         : endpoint
         ? 'When enabled, event types and export formats are also sent to this site. No visitor IDs or project details are included. The server can see your IP address.'
         : 'Counts stay in this browser. No usage data is sent to the site.'
@@ -196,7 +205,7 @@
     notice.hidden = true
     notice.innerHTML = `
       <strong>Site analytics are on</strong>
-      <p>GoatCounter uses your IP address and browser information to estimate visits. We count imports and export formats without sending file names or contents.</p>
+      <p>GoatCounter uses your IP address and browser information to estimate visits. We count editor use, imports and export formats without sending file names or contents.</p>
       <div><button id="usageStop65" type="button">Turn off</button>
       <button id="usageDetails65" type="button">Usage settings</button></div>
       <button id="usageDismiss65" type="button" aria-label="Dismiss analytics notice">×</button>`
