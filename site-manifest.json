@@ -1,5 +1,5 @@
 {
-  "source": "079aa4d481a689bd7f96335fda50b45902eb26a4",
+  "source": "9192097d35bc53bc18aa093d4626af8cf6daaf38",
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "CITATION.cff": "caa24b2cb60eb0a0640355176151151763448066908880b347136d7cadde800a",
@@ -68,6 +68,10 @@
     "assets/export-eps-e52968c6c67383a1.js": "e52968c6c67383a1d585ad41d6d3c7ed2436274cf0a1266831e65ede3feede2a",
     "assets/export-fonts-071b6a91e9ee8833.js": "071b6a91e9ee8833f69e01ee2c63409505274fd0a7b6279c65b0f91e7d85276e",
     "assets/export-pdf-bcf231a47c34f779.js": "bcf231a47c34f77928169bacf21dd6423a5b33802a4d1f328f38017c4563058c",
+    "assets/favicon-192.png": "16950349df114adc7f763bce319ab74566d1837dec027effc2f9c7f18d7f577c",
+    "assets/favicon-48.png": "9271d8af7868e1b7cbf5937126f725a9ca4bed30de2c9f9fda217773f5cf43cc",
+    "assets/favicon-512.png": "4f09839aee4ec45822a60555405e710a81cfa11bb1b4cdb7a53d57f273d8ce7c",
+    "assets/favicon-96.png": "20a8b781dd1cf47b49bbd84455fab9abc97c6a731fd852047239b1577ceba0e3",
     "assets/favicon.svg": "f93c83583bb79e50e59b1be5b94bd3b8c6db851c7ca45786326d0727df619a35",
     "assets/gallery-921598ad1f7d9dac.webp": "921598ad1f7d9dac2c5b6a0baec5b7a813653f79747bf15eef7cd29d9a16618c",
     "assets/help/annotations.webp": "58d858676fbd43ae0e80c884b8e3490feeb23a375050c291b3c95665cd6da63a",
@@ -88,12 +92,13 @@
     "assets/theme59.js": "7f8b04cdf13c562951a6e4191c1e42c699fcd8986f14f22c0cb967f13dcfa023",
     "assets/usage65.js": "ca9f77da70760869addf714b6a0a6fc83a643b939c974fb8aa01f0a05de7cb85",
     "assets/watercolors-f6d20643a3450a39.json": "f6d20643a3450a39641e41ae79e5f0abbb1118948a9c3e25bcd17704a6d27a0c",
-    "cite/index.html": "5512355e9466125b8aa31e0b6cf9ed441266c9e65b2a04daa3791e09855d0911",
+    "cite/index.html": "e211d18879940b300d83bc0fec7e591971430c5e4c541b870635cfada096c673",
     "download/TreeBeauty.html": "e75898bcd29ba4fb55d257c27194019b1b019595ee1251741017d600d9d01fcb",
-    "editor/index.html": "843c61b3bc8340a3fe9788ebb2059da705484982fb4d604304cf032eaa162729",
-    "examples/index.html": "10b39eebb399a30a93cdced071fdaafa0975e410575bb6df055de882ee99b2c4",
-    "help/index.html": "4fea2aaa4abeb3fe23ecb013fb350ad9129d4fea8b5d6ea97384597cbbe04cdb",
-    "index.html": "77d405906934c1b7adab2998180a68c891f38cb00d93ae58f361000783bd2919",
+    "editor/index.html": "4188c8a8808ebaf4fc33d716e552999652a3ddcae6fc456c423c4b981a8a1889",
+    "examples/index.html": "f9b0bb51bbb2187b405145ded0a13a17253e7091cdf638d291f1c0d4dbcec03f",
+    "favicon.ico": "f4a0e01f1370729ac2cf87c054e440007889c6ca89ca6222ae02fa1950d1d176",
+    "help/index.html": "1284b9b533681451029e04b59a1544805f66293341e3d1c344bddb2f9186f72a",
+    "index.html": "901da1d127c46ad2a1a64e50341f094dab9e6b313faba7e32d393352fc5faba7",
     "robots.txt": "f5a545b94d0039871bdd2cee97aef98d1269a719ba91ad980d6e0e45e9a86c02",
     "sitemap.xml": "02aea9e08b4c4fe36a7a04fc6db62db240448c37b8eecbd38c0cac747092daa7"
   }
