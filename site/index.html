@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TreeBeauty: an interactive web tool for phylogenetic tree annotation and comparative genomics visualization</title>
+  <meta name="description" content="Visualize phylogenetic trees, gene family changes, traits and divergence times. Edit real examples and export figures for free in your browser.">
+  <link rel="canonical" href="https://treebeauty.lumispring.org/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TreeBeauty">
+  <meta property="og:url" content="https://treebeauty.lumispring.org/">
+  <meta property="og:title" content="TreeBeauty: an interactive web tool for phylogenetic tree annotation and comparative genomics visualization">
+  <meta property="og:description" content="Visualize phylogenetic trees, gene family changes, traits and divergence times. Edit real examples and export figures for free in your browser.">
+  <meta property="og:image" content="https://treebeauty.lumispring.org/assets/examples/Beetles.webp">
+  <meta property="og:image:alt" content="Circular phylogeny with insect genome annotations">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TreeBeauty", "url": "https://treebeauty.lumispring.org/", "description": "Visualize phylogenetic trees, gene family changes, traits and divergence times. Edit real examples and export figures for free in your browser.", "image": "https://treebeauty.lumispring.org/assets/examples/Beetles.webp", "inLanguage": "en", "applicationCategory": "ScientificApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "softwareVersion": "1.0", "isAccessibleForFree": true, "license": "https://treebeauty.lumispring.org/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Xianghui Kong", "url": "https://orcid.org/0000-0003-3132-4019"}, "downloadUrl": "https://treebeauty.lumispring.org/download/TreeBeauty.html", "relatedLink": ["https://treebeauty.lumispring.org/cite/", "https://doi.org/10.5281/zenodo.25485991"]}</script><script>
+  (() => {
+    const {hash, search} = location
+    if (/^\?\/help(?:$|[?&])/.test(search))
+      return location.replace(hash === '#cite' ? '/cite/' : '/help/' + hash)
+    if (/^\?\/(app|workspace|login|join)(?:$|[?&/])/.test(search))
+      return location.replace(/^\?\/app\?example=[a-z]+$/.test(search) ? '/editor/#'+search.slice(6) : '/editor/')
+    if (/^#example=[a-z]+$/.test(hash) || ["ApafDomains", "ApafTangle", "Bcl2", "Beetles", "BigAmphibians", "BigBirds", "BigFerns", "BigFishes", "BigSquamates", "CatSectors", "Cats", "CetaceaRing", "Corals", "Daisies", "Dated", "Falcons", "FamilyMatrix", "FluH3", "FluMSA", "GeneFamilies", "Hummingbirds", "Kinome", "MammalOrders", "Monitors", "PlantTimeTree", "PrimatePortrait", "PrimateTraits", "Primates", "Regnase", "Salamanders", "Turtles", "Vipers", "WhaleTraits", "Whales", "bgrad", "cafe", "content", "genes", "ortho", "pair104", "rings", "single", "stats", "time", "wgd104"].includes(hash.slice(1)))
+      location.replace('/editor/' + hash)
+  })()
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/case.css">
+  <script defer src="/assets/theme59.js"></script>
+  <script defer src="/assets/home.js"></script>
+  <script defer src="/assets/case.js"></script>
+<script defer src="/assets/usage65.js"></script></head>
+<body data-home59>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="/" aria-label="TreeBeauty home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16H8V8H17V3H28M17 8V13H28M8 16V24H17V19H28M17 24V29H28"/></svg>
+        TreeBeauty
+      </a>
+      <nav aria-label="Main">
+        <a href="/examples/">Examples</a>
+        <a href="/help/">Guide</a>
+        <a href="/cite/">Cite</a>
+      </nav>
+      <button id="theme56" type="button" hidden aria-label="Dark mode"></button>
+      <a class="button primary compact" href="/editor/">Launch Editor <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div class="wrap split">
+        <div class="intro-text">
+          <h1><span class="product">TreeBeauty<span class="sr">:</span></span> <span class="descriptor">an interactive web tool for phylogenetic tree annotation and comparative genomics visualization</span></h1>
+          <p>Map traits, divergence times and gene family changes onto a Newick or NEXUS tree. Export your figure as PDF, SVG or PNG.</p>
+        </div>
+        <div class="spotlight" role="group" aria-label="Featured examples">
+          <div class="slides" aria-live="polite">
+            <a href="/editor/#Beetles">
+              <img src="/assets/examples/Beetles.webp" width="713" height="760" fetchpriority="high" alt="Circular tree of 41 insects with rings for group, duplication events and gene copies lost and gained">
+              <span>Insect genomes <span class="link">Open example →</span></span>
+            </a>
+            <a href="/editor/#Corals" hidden>
+              <img src="/assets/examples/Corals.webp" width="763" height="760" loading="lazy" alt="Dated tree of 272 stony corals with color-coded clades">
+              <span>Stony corals <span class="link">Open example →</span></span>
+            </a>
+            <a href="/editor/#MammalOrders" hidden>
+              <img src="/assets/examples/MammalOrders.webp" width="1026" height="760" loading="lazy" alt="A tree of 5,911 mammals collapsed to 27 orders">
+              <span>Mammal orders <span class="link">Open example →</span></span>
+            </a>
+          </div>
+          <div class="slide-controls" hidden>
+            <button type="button" aria-label="Previous example" data-step="-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" aria-label="Next example" data-step="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap showcase" aria-labelledby="gallery-title">
+      <div class="row-title">
+        <h2 id="gallery-title">Start with an editable example</h2>
+        <a class="link" href="/examples/">All examples →</a>
+      </div>
+      <div class="grid">
+        <a class="sample" href="/editor/#Dated">
+          <img loading="lazy" src="/assets/examples/Dated.webp" alt="Dated sea urchin phylogeny with horizontal interval bars">
+          <div><h3>Divergence times</h3><p>Inspect 95% age intervals on a sea urchin tree.</p></div>
+        </a>
+        <a class="sample" href="/editor/#FamilyMatrix">
+          <img loading="lazy" src="/assets/examples/FamilyMatrix.webp" alt="Heatmap aligned with the tips of an insect tree">
+          <div><h3>Gene family heatmap</h3><p>Compare copy gains across 10 gene families.</p></div>
+        </a>
+        <a class="sample" href="/editor/#Salamanders">
+          <img loading="lazy" src="/assets/examples/Salamanders.webp" alt="Salamander tree annotated with ecological and life history traits">
+          <div><h3>Trait annotations</h3><p>Map salamander habitat, breeding and body size.</p></div>
+        </a>
+      </div>
+      <p class="credit">Trees and data come from published studies. <a href="/help/#sources">View sources and licenses</a></p>
+    </section>
+    <section class="study" aria-labelledby="case-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="case-title">How did gene families change in cave beetles?</h2>
+          <p>Select a species or branch to see how many gene families gained or lost copies. Each pie shows their proportions.</p>
+          <output aria-live="polite" aria-atomic="true"><span class="case-name">Speonomus longicornis</span>
+              <span class="case-counts">
+                <span><strong class="gain">+1,408</strong> Expanded</span>
+                <span><strong class="loss">−611</strong> Contracted</span>
+              </span></output>
+          <a class="link" href="/editor/#GeneFamilies">Explore in Editor →</a>
+        </div>
+        <figure>
+          <svg class="case-tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 461" style="--case-height:461"
+              preserveAspectRatio="xMinYMid slice" role="group" aria-labelledby="case-svg-title case-svg-desc">
+            <title id="case-svg-title">Gene family changes in 13 cave beetles</title>
+            <desc id="case-svg-desc">Branch lengths represent time in millions of years. Use the up and down arrow keys to explore branches.</desc>
+            <g class="case-body"><rect x="15.00" y="8" width="1.70" height="424" fill="#e1f1d8"/><rect x="16.70" y="8" width="277.55" height="424" fill="#ffefdf"/><rect x="294.25" y="8" width="132.09" height="424" fill="#fff9cf"/><rect x="426.34" y="8" width="16.66" height="424" fill="#f8fbdc"/><g transform="translate(55.46 432)">
+          <path class="case-rule" d="M0 0v4"/>
+          <text class="case-axis" y="19">60</text>
+        </g><g transform="translate(184.64 432)">
+          <path class="case-rule" d="M0 0v4"/>
+          <text class="case-axis" y="19">40</text>
+        </g><g transform="translate(313.82 432)">
+          <path class="case-rule" d="M0 0v4"/>
+          <text class="case-axis" y="19">20</text>
+        </g><g transform="translate(443.00 432)">
+          <path class="case-rule" d="M0 0v4"/>
+          <text class="case-axis" y="19">0 Ma</text>
+        </g><path class="case-rule" d="M15 432H443"/><path class="case-fork" d="M408.29 24V56"/><path class="case-fork" d="M319.89 40.0V88"/><path class="case-fork" d="M402.58 120V152"/><path class="case-fork" d="M258.40 64.0V136.0"/><path class="case-fork" d="M210.42 184V216"/><path class="case-fork" d="M132.13 200.0V248"/><path class="case-fork" d="M68.90 100.0V224.0"/><path class="case-fork" d="M414.11 280V312"/><path class="case-fork" d="M275.17 296.0V344"/><path class="case-fork" d="M133.24 320.0V376"/><path class="case-fork" d="M53.67 348.0V408"/><path class="case-fork" d="M15.00 162.0V378.0"/><g class="case-tip" role="button"
+            tabindex="0" aria-pressed="true"
+            aria-label="Speonomus longicornis, 1,408 expanded, 611 contracted"
+            data-branch="Speonomus_longicornis" data-name="Speonomus longicornis" data-gain="1408" data-loss="611"
+            data-first="0" data-end="1">
+          <path class="case-stem" d="M408.29 24H443.00"/>
+          <path class="case-hit" d="M408.29 24H443.00"/>
+          <g transform="translate(443.00 24)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Speonomus longicornis</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="69.7375 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Speonomus longicornis and Troglocharinus ferreri, 618 expanded, 254 contracted"
+            data-branch="node-4" data-name="Common ancestor of 2 species" data-gain="618" data-loss="254"
+            data-first="0" data-end="2">
+          <path class="case-stem" d="M319.89 40.0H408.29"/>
+          <path class="case-hit" d="M319.89 40.0H408.29"/>
+          <g transform="translate(408.29 40.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="70.8716 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Troglocharinus ferreri, 1,032 expanded, 843 contracted"
+            data-branch="Troglocharinus_ferreri" data-name="Troglocharinus ferreri" data-gain="1032" data-loss="843"
+            data-first="1" data-end="2">
+          <path class="case-stem" d="M408.29 56H443.00"/>
+          <path class="case-hit" d="M408.29 56H443.00"/>
+          <g transform="translate(443.00 56)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Troglocharinus ferreri</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="55.0400 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Speonomus longicornis and Parvospeonomus canyellesi, 148 expanded, 66 contracted"
+            data-branch="node-3" data-name="Common ancestor of 3 species" data-gain="148" data-loss="66"
+            data-first="0" data-end="3">
+          <path class="case-stem" d="M258.40 64.0H319.89"/>
+          <path class="case-hit" d="M258.40 64.0H319.89"/>
+          <g transform="translate(319.89 64.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="69.1589 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Parvospeonomus canyellesi, 1,982 expanded, 515 contracted"
+            data-branch="Parvospeonomus_canyellesi" data-name="Parvospeonomus canyellesi" data-gain="1982" data-loss="515"
+            data-first="2" data-end="3">
+          <path class="case-stem" d="M319.89 88H443.00"/>
+          <path class="case-hit" d="M319.89 88H443.00"/>
+          <g transform="translate(443.00 88)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Parvospeonomus canyellesi</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="79.3753 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Speonomus longicornis and Bathysciola rugosa, 1,265 expanded, 81 contracted"
+            data-branch="node-2" data-name="Common ancestor of 5 species" data-gain="1265" data-loss="81"
+            data-first="0" data-end="5">
+          <path class="case-stem" d="M68.90 100.0H258.40"/>
+          <path class="case-hit" d="M68.90 100.0H258.40"/>
+          <g transform="translate(258.40 100.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="93.9822 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Bathysciola ovata, 868 expanded, 1,511 contracted"
+            data-branch="Bathysciola_ovata" data-name="Bathysciola ovata" data-gain="868" data-loss="1511"
+            data-first="3" data-end="4">
+          <path class="case-stem" d="M402.58 120H443.00"/>
+          <path class="case-hit" d="M402.58 120H443.00"/>
+          <g transform="translate(443.00 120)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Bathysciola ovata</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="36.4859 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Bathysciola ovata and Bathysciola rugosa, 779 expanded, 176 contracted"
+            data-branch="node-8" data-name="Common ancestor of 2 species" data-gain="779" data-loss="176"
+            data-first="3" data-end="5">
+          <path class="case-stem" d="M258.40 136.0H402.58"/>
+          <path class="case-hit" d="M258.40 136.0H402.58"/>
+          <g transform="translate(402.58 136.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="81.5707 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Bathysciola rugosa, 1,723 expanded, 337 contracted"
+            data-branch="Bathysciola_rugosa" data-name="Bathysciola rugosa" data-gain="1723" data-loss="337"
+            data-first="4" data-end="5">
+          <path class="case-stem" d="M402.58 152H443.00"/>
+          <path class="case-hit" d="M402.58 152H443.00"/>
+          <g transform="translate(443.00 152)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Bathysciola rugosa</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="83.6408 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Speonomus longicornis and Bathysciola zariquieyi, 242 expanded, 10 contracted"
+            data-branch="node-1" data-name="Common ancestor of 8 species" data-gain="242" data-loss="10"
+            data-first="0" data-end="8">
+          <path class="case-stem" d="M15.00 162.0H68.90"/>
+          <path class="case-hit" d="M15.00 162.0H68.90"/>
+          <g transform="translate(68.90 162.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="96.0317 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Paranillochlamys urgellesi, 1,749 expanded, 666 contracted"
+            data-branch="Paranillochlamys_urgellesi" data-name="Paranillochlamys urgellesi" data-gain="1749" data-loss="666"
+            data-first="5" data-end="6">
+          <path class="case-stem" d="M210.42 184H443.00"/>
+          <path class="case-hit" d="M210.42 184H443.00"/>
+          <g transform="translate(443.00 184)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Paranillochlamys urgellesi</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="72.4224 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Paranillochlamys urgellesi and Breuilia triangulum, 148 expanded, 132 contracted"
+            data-branch="node-12" data-name="Common ancestor of 2 species" data-gain="148" data-loss="132"
+            data-first="5" data-end="7">
+          <path class="case-stem" d="M132.13 200.0H210.42"/>
+          <path class="case-hit" d="M132.13 200.0H210.42"/>
+          <g transform="translate(210.42 200.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="52.8571 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Breuilia triangulum, 2,401 expanded, 848 contracted"
+            data-branch="Breuilia_triangulum" data-name="Breuilia triangulum" data-gain="2401" data-loss="848"
+            data-first="6" data-end="7">
+          <path class="case-stem" d="M210.42 216H443.00"/>
+          <path class="case-hit" d="M210.42 216H443.00"/>
+          <g transform="translate(443.00 216)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Breuilia triangulum</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="73.8997 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Paranillochlamys urgellesi and Bathysciola zariquieyi, 89 expanded, 44 contracted"
+            data-branch="node-11" data-name="Common ancestor of 3 species" data-gain="89" data-loss="44"
+            data-first="5" data-end="8">
+          <path class="case-stem" d="M68.90 224.0H132.13"/>
+          <path class="case-hit" d="M68.90 224.0H132.13"/>
+          <g transform="translate(132.13 224.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="66.9173 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Bathysciola zariquieyi, 2,535 expanded, 381 contracted"
+            data-branch="Bathysciola_zariquieyi" data-name="Bathysciola zariquieyi" data-gain="2535" data-loss="381"
+            data-first="7" data-end="8">
+          <path class="case-stem" d="M132.13 248H443.00"/>
+          <path class="case-hit" d="M132.13 248H443.00"/>
+          <g transform="translate(443.00 248)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Bathysciola zariquieyi</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="86.9342 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Astagobius angustatus, 1,087 expanded, 435 contracted"
+            data-branch="Astagobius_angustatus" data-name="Astagobius angustatus" data-gain="1087" data-loss="435"
+            data-first="8" data-end="9">
+          <path class="case-stem" d="M414.11 280H443.00"/>
+          <path class="case-hit" d="M414.11 280H443.00"/>
+          <g transform="translate(443.00 280)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Astagobius angustatus</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="71.4192 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Astagobius angustatus and Leptodirus hochenwarti, 742 expanded, 473 contracted"
+            data-branch="node-19" data-name="Common ancestor of 2 species" data-gain="742" data-loss="473"
+            data-first="8" data-end="10">
+          <path class="case-stem" d="M275.17 296.0H414.11"/>
+          <path class="case-hit" d="M275.17 296.0H414.11"/>
+          <g transform="translate(414.11 296.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="61.0700 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Leptodirus hochenwarti, 823 expanded, 615 contracted"
+            data-branch="Leptodirus_hochenwarti" data-name="Leptodirus hochenwarti" data-gain="823" data-loss="615"
+            data-first="9" data-end="10">
+          <path class="case-stem" d="M414.11 312H443.00"/>
+          <path class="case-hit" d="M414.11 312H443.00"/>
+          <g transform="translate(443.00 312)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Leptodirus hochenwarti</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="57.2323 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Astagobius angustatus and Prospelaeobates brelihi, 538 expanded, 168 contracted"
+            data-branch="node-18" data-name="Common ancestor of 3 species" data-gain="538" data-loss="168"
+            data-first="8" data-end="11">
+          <path class="case-stem" d="M133.24 320.0H275.17"/>
+          <path class="case-hit" d="M133.24 320.0H275.17"/>
+          <g transform="translate(275.17 320.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="76.2040 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Prospelaeobates brelihi, 2,109 expanded, 386 contracted"
+            data-branch="Prospelaeobates_brelihi" data-name="Prospelaeobates brelihi" data-gain="2109" data-loss="386"
+            data-first="10" data-end="11">
+          <path class="case-stem" d="M275.17 344H443.00"/>
+          <path class="case-hit" d="M275.17 344H443.00"/>
+          <g transform="translate(443.00 344)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Prospelaeobates brelihi</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="84.5291 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Astagobius angustatus and Bathysciomorphus slavkoi, 128 expanded, 70 contracted"
+            data-branch="node-17" data-name="Common ancestor of 4 species" data-gain="128" data-loss="70"
+            data-first="8" data-end="12">
+          <path class="case-stem" d="M53.67 348.0H133.24"/>
+          <path class="case-hit" d="M53.67 348.0H133.24"/>
+          <g transform="translate(133.24 348.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="64.6465 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Bathysciomorphus slavkoi, 2,305 expanded, 472 contracted"
+            data-branch="Bathysciomorphus_slavkoi" data-name="Bathysciomorphus slavkoi" data-gain="2305" data-loss="472"
+            data-first="11" data-end="12">
+          <path class="case-stem" d="M133.24 376H443.00"/>
+          <path class="case-hit" d="M133.24 376H443.00"/>
+          <g transform="translate(443.00 376)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Bathysciomorphus slavkoi</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="83.0032 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-internal" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Common ancestor of Astagobius angustatus and Oryotus schmidti, 28 expanded, 27 contracted"
+            data-branch="node-16" data-name="Common ancestor of 5 species" data-gain="28" data-loss="27"
+            data-first="8" data-end="13">
+          <path class="case-stem" d="M15.00 378.0H53.67"/>
+          <path class="case-hit" d="M15.00 378.0H53.67"/>
+          <g transform="translate(53.67 378.0)">
+            <g class="case-end">
+              
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="50.9091 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g><g class="case-tip" role="button"
+            tabindex="-1" aria-pressed="false"
+            aria-label="Oryotus schmidti, 2,139 expanded, 509 contracted"
+            data-branch="Oryotus_schmidti" data-name="Oryotus schmidti" data-gain="2139" data-loss="509"
+            data-first="12" data-end="13">
+          <path class="case-stem" d="M53.67 408H443.00"/>
+          <path class="case-hit" d="M53.67 408H443.00"/>
+          <g transform="translate(443.00 408)">
+            <g class="case-end">
+              <rect class="case-highlight" x="10" y="-15" width="211" height="30" rx="5"/>
+             <text class="case-species" x="16" y="5">Oryotus schmidti</text>
+              <circle class="case-focus" r="10.5"/>
+              <circle class="case-pie" r="7.5"/>
+              <circle class="case-slice" r="3.75" pathLength="100" stroke-dasharray="80.7779 100" transform="rotate(-90)"/>
+            </g>
+          </g>
+        </g></g>
+          </svg>
+          <figcaption class="credit">BadiRate estimates from <a href="https://doi.org/10.1038/s41467-023-39603-1">Balart-García et al. (2023)</a>, <i>Nature Communications</i>.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot-row">
+      <div><b>TreeBeauty</b> <span>V1.0</span></div>
+      <a href="https://doi.org/10.5281/zenodo.25485991">Archive · v11.32 DOI 10.5281/zenodo.25485991</a>
+      <a href="/LICENSE">Apache-2.0</a>
+      <a href="/help/#privacy">Privacy</a>
+      <a href="/help/#imprint">Impressum</a>
+    </div>
+  </footer>
+</body>
+</html>

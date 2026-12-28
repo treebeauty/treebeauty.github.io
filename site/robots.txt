@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://treebeauty.lumispring.org/sitemap.xml

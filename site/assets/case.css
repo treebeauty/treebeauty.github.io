@@ -1,0 +1,54 @@
+/* Interactive GeneFamilies example */
+.study {
+  --expanded: #2f5d8c;
+  --contracted: #c4513a;
+  background: var(--wash);
+  border-top: 1px solid var(--line);
+}
+.study .split { grid-template-columns: 2fr 3fr }
+.study p { margin-top: 1rem; max-width: 39ch }
+.study output { display: block; margin-block: 1.6rem; font-variant-numeric: tabular-nums }
+.case-name { display: block; font-size: 1.14rem; font-weight: 600 }
+.study output:not(.case-ancestor) .case-name { font-style: italic }
+.case-counts { display: flex; gap: clamp(1.6rem, 3.2vw, 2.65rem); margin-top: .55rem; font-size: .9rem }
+.case-counts strong { display: block; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -.03em }
+.case-counts .gain { color: #235a8f }
+.case-counts .loss { color: #ae402c }
+.case-counts span::before { content: ''; display: inline-block; vertical-align: .04em; width: .66em; height: .66em; border-radius: 100%; background: var(--expanded); margin-right: .25em }
+.case-counts span:last-child::before { background: var(--contracted) }
+.case-counts span { display: grid; grid-template-columns: auto 1fr; align-items: baseline }
+.case-counts strong { grid-area: 1 / 1 / 2 / 3 }
+.study .credit { font-size: .83rem; margin-top: .8rem }
+.case-tree {
+  width: 100%; overflow: hidden; background: white; border-radius: 10px;
+  box-shadow: 0 3px 20px rgba(13,67,48,.07);
+}
+.case-rule { stroke: #82948d }
+.case-axis { text-anchor: middle; font-size: 13px; fill: var(--subtle) }
+.case-stem, .case-fork { stroke: #3a4b50; stroke-width: 1.55; stroke-linecap: round }
+.case-pie { fill: var(--contracted) }
+.case-slice { fill: none; stroke: var(--expanded); stroke-width: 7.5 }
+.case-tree [data-branch] { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent }
+.case-hit { stroke: transparent; stroke-width: 16; stroke-linecap: round }
+.case-focus { fill: transparent }
+.case-species { font-size: 15.5px; font-style: italic; fill: var(--ink); user-select: none }
+.case-highlight { fill: transparent }
+.case-descendant .case-highlight, .case-tip:hover .case-highlight { fill: #edf7f2 }
+.case-tree :is([aria-pressed=true], :focus-visible) .case-highlight { fill: #d9f3e8 }
+.case-tree :is([aria-pressed=true], :focus-visible) .case-species { fill: var(--deep); font-weight: 600 }
+.case-tree :is([aria-pressed=true], :focus-visible, [data-branch]:hover) .case-stem { stroke: var(--accent); stroke-width: 4 }
+.case-tree :is([aria-pressed=true], :focus-visible, [data-branch]:hover) .case-focus { stroke: var(--accent); stroke-width: 2 }
+.case-tree [data-branch]:focus-visible .case-focus { stroke: #111; stroke-dasharray: 4 2 }
+@media (max-width: 940px) {
+  .study .split { grid-template-columns: 100%; gap: 1.6rem; max-width: 680px }
+  .study figure { margin: 0 }
+  .study p { max-width: none }
+  .study output { margin-block: 1rem }
+}
+/* Shorten only the horizontal branches on phones. Counter-scale their
+   endpoints so the text is legible and the pie charts remain circular. */
+@media (max-width: 620px) {
+  .case-tree { aspect-ratio: 450 / var(--case-height) }
+  .case-body { transform: scaleX(.5) }
+  .case-end, .case-axis { transform: scaleX(2) }
+}
